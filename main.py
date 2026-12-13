@@ -1,12 +1,19 @@
-from domaine.chat import Chat
-from domaine.cage import Cage
+from domaine.Chat import Chat
+from domaine.Cage import Cage
+from domaine.Refuge import Refuge
+from domaine.Piece import Piece
+from gui import InterfaceRefuge
 
 
 
+refuge = Refuge("chatoune","rue Albout le mioche")
 
-b = Cage(1,"Salon")
-c = Chat("felix",5,"Roux","Male",True)
+quarantaine = Piece("quarantaine")
 
-b.ajouterUnChat(c)
+refuge.ajouter_piece(quarantaine)
 
-print(b.chat.nom)
+print(refuge.piece)
+
+
+app = InterfaceRefuge(refuge)
+app.lancer()

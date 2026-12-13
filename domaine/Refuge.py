@@ -11,8 +11,13 @@ class Refuge:
     @property
     def localisation(self):
         return self.__localisation
+    @property
+    def piece(self):
+        for i in self.__piece:
+            return i.nom
+            
 
-    def piece(self,piece):
+    def ajouter_piece(self,piece):
         self.__piece.append(piece)
 
     

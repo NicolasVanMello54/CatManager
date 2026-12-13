@@ -33,9 +33,6 @@ class Chat:
 
 
 
-chat = Chat("Tom",5,"Gris","male",True)
-print(chat)
-    
     
 
         
