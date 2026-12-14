@@ -1,5 +1,5 @@
 class Cage:
-    def __init__(self,num,propreté):
+    def __init__(self,num,etat):
         self.__num = num
         self.__chat =None
         #etat de propreté de la cage

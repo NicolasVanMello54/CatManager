@@ -12,6 +12,8 @@ quarantaine = Piece("quarantaine")
 
 refuge.ajouter_piece(quarantaine)
 
+cage1 = Cage(1,"propre")
+
 print(refuge.piece)
 
 

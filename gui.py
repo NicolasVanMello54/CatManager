@@ -47,7 +47,35 @@ class InterfaceRefuge:
         self.__liste_chats.grid(row=7, column=0, columnspan=2, padx=10, pady=10)
 
     def __ajouter_chat(self):
-        pass
+        nom = self.__champ_nom.get().strip()
+        age_str = self.__champ_age.get().strip()
+        couleur = self.__champ_couleur.get().strip()
+        sexe = self.__var_sexe.get()
+        steri = self.__var_steri.get()
+
+        if not nom or not couleur:
+            self.__label_statut.config(text="veuillez remplir le nom et la couleur", fg="red")
+            return
+        
+        try:
+            age = int(age_str)
+        except ValueError:
+            self.__label_statut.config(text="Entrez un âge valide", fg="red")
+            return
+        
+        chat = Chat(nom,age,couleur,sexe,steri)
+
+        self.__liste_chats.insert(tk.END, chat)
+        self.__label_statut.config(text=f"le chat {nom} a été ajouté", fg="green")
+
+        self.__champ_nom.delete(0, tk.END)
+        self.__champ_age.delete(0, tk.END)
+        self.__champ_couleur.delete(0,tk.END)
+        self.__var_steri.set(False)
+
+
+
+
 
     def lancer(self):
         self.__fenetre.mainloop()
