@@ -1,3 +1,5 @@
+from domaine.Piece import Piece
+
 class Refuge:
     def __init__(self,nom,localisation):
         self.__nom = nom
@@ -19,5 +21,20 @@ class Refuge:
 
     def ajouter_piece(self,piece):
         self.__piece.append(piece)
+
+
+    def selection_cage_existe(self,piece,cage):
+        for i in self.__piece:
+            if i.nom == piece:
+                liste_cage = i.num_cage()
+                for j in liste_cage:
+                    if j == cage:
+                        return True
+        else:
+            return False
+
+
+
+
 
     

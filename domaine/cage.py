@@ -1,5 +1,7 @@
 class Cage:
     def __init__(self,num,etat):
+        if num <= 0:
+            raise ValueError("Entrez une valeur strictement positive")
         self.__num = num
         self.__chat =None
         #etat de propreté de la cage
@@ -20,6 +22,12 @@ class Cage:
 
     def changer_proprete(self,etat):
         self.__etat = etat
+    @property
+    def disponible(self):
+        if self.__etat == "propre" and self.__chat is None:
+            return True
+        else:
+            return False
 
 
 

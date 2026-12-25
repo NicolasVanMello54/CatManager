@@ -1,15 +1,33 @@
+from domaine.Cage import Cage
+
 class Piece:
-    def __init__(self, nom):
+
+      def __init__(self, nom):
             self.__nom = nom
             self.__cage = []
+      
+    
+      @property
+      def nom(self):
+            return self.__nom
+
+      def ajouter_cage(self,cage):
+            self.__cage.append(cage)
 
 
-    @property
-    def nom(self):
-          return self.__nom
+      def num_cage(self):
+            liste_num = []
+            for i in self.__cage:
+                  liste_num.append(i.num)
 
-    def ajouter_cage(self,cage):
-          self.__cage.append(cage)
+            return liste_num
+
+          
+
+
+
+
+
 
 
 
